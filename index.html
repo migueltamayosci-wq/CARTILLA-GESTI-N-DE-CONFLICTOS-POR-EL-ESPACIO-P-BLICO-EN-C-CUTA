@@ -33,7 +33,13 @@
   .chrome-btn:active,.nav-btn:active,.small-btn:active,.push:active{transform:translateY(3px);box-shadow:0 0 0 rgba(0,0,0,0)}
   .chrome-btn:focus-visible,.nav-btn:focus-visible,.small-btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e4bd79;outline-offset:3px}
   .reader-meta{width:min(1240px,100%);display:flex;justify-content:space-between;align-items:center;color:rgba(242,246,240,.76);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:0 auto 10px;padding:0 4px}
-  .book-stage{width:min(1240px,100%);height:min(76vh,850px);min-height:620px;position:relative;perspective:2200px;filter:drop-shadow(0 28px 35px rgba(0,0,0,.22))}
+  .book-stage{width:min(1240px,calc(100% - 260px));height:min(76vh,850px);min-height:620px;position:relative;perspective:2200px;filter:drop-shadow(0 28px 35px rgba(0,0,0,.22))}
+  .edge-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:25;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:124px;padding:12px 14px;border-radius:14px;border:1px solid rgba(238,245,240,.34);background:rgba(20,24,28,.92);color:#f9f5eb;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.32);backdrop-filter:blur(10px);transition:transform .16s ease,background .2s ease,border-color .2s ease}
+  .edge-nav:hover{background:#24353c;border-color:#e4bd79}
+  .edge-nav:active{transform:translateY(calc(-50% + 2px))}
+  .edge-nav.prev{left:-136px}
+  .edge-nav.next{right:-136px;background:#c3263b;border-color:#e8717f;color:#fff;box-shadow:0 4px 0 #7f1422,0 12px 26px rgba(0,0,0,.34)}
+  .edge-nav.next:hover{background:#d53046;border-color:#ffd0a1}
   .book{position:absolute;inset:0;border-radius:9px 19px 19px 9px;transform-style:preserve-3d;background:linear-gradient(90deg,#d7cbb7 0,#f8f3e9 2.5%,#fbf8f1 5%,#f8f2e7 100%);box-shadow:var(--shadow);overflow:visible}
   .book:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:15px;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#7d6653,#c7b59d 40%,#eee3d0 70%,#b6a58f);box-shadow:inset -4px 0 5px rgba(48,37,26,.18);z-index:8}
   .book:after{content:"";position:absolute;right:-8px;top:7px;bottom:7px;width:9px;border-radius:0 7px 7px 0;background:repeating-linear-gradient(to bottom,#e9dfce 0 3px,#d2c5b1 3px 4px);z-index:0}
@@ -52,6 +58,86 @@
   .page-content{position:relative;z-index:1;height:100%;overflow-y:auto;overscroll-behavior:contain;padding:clamp(26px,4vw,58px) clamp(22px,5vw,74px) 38px;scrollbar-width:thin;scrollbar-color:#cbbba3 transparent}
   .page-content::-webkit-scrollbar{width:8px}.page-content::-webkit-scrollbar-thumb{background:#cbbba3;border-radius:8px}.page-content::-webkit-scrollbar-track{background:transparent}
   .page-content:after{content:"";position:fixed;display:none}
+  /* Fondos temáticos distintos por página (Cúcuta, diálogo, encuentro y resolución pacífica) */
+  .page-content[data-theme="0"]{
+    background:
+      radial-gradient(circle at 90% 12%,rgba(116,158,122,.16),transparent 34%),
+      radial-gradient(circle at 12% 88%,rgba(191,132,84,.14),transparent 36%),
+      repeating-linear-gradient(45deg,rgba(98,132,108,.045) 0 1px,transparent 1px 22px),
+      repeating-linear-gradient(-45deg,rgba(181,31,50,.03) 0 1px,transparent 1px 22px),
+      #fbf8f1;
+  }
+  .page-content[data-theme="1"]{
+    background:
+      radial-gradient(circle at 16% 18%,rgba(138,175,110,.2),transparent 38%),
+      radial-gradient(circle at 86% 80%,rgba(92,146,138,.16),transparent 40%),
+      radial-gradient(rgba(104,138,88,.11) 1px,transparent 1px) 0 0 / 24px 24px,
+      #f8faf3;
+  }
+  .page-content[data-theme="2"]{
+    background:
+      radial-gradient(circle at 82% 16%,rgba(212,166,95,.18),transparent 36%),
+      radial-gradient(circle at 18% 82%,rgba(181,31,50,.11),transparent 38%),
+      repeating-radial-gradient(circle at 50% 105%,transparent 0 28px,rgba(78,122,116,.055) 28px 29px),
+      #fbf7f0;
+  }
+  .page-content[data-theme="3"]{
+    background:
+      radial-gradient(circle at 88% 20%,rgba(67,132,124,.17),transparent 38%),
+      radial-gradient(circle at 12% 76%,rgba(198,142,88,.16),transparent 38%),
+      linear-gradient(90deg,rgba(76,126,118,.045) 1px,transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(0deg,rgba(76,126,118,.045) 1px,transparent 1px) 0 0 / 32px 32px,
+      #f6f9f6;
+  }
+  .page-content[data-theme="4"]{
+    background:
+      radial-gradient(circle at 14% 14%,rgba(181,31,50,.12),transparent 34%),
+      radial-gradient(circle at 88% 86%,rgba(52,108,118,.15),transparent 38%),
+      repeating-linear-gradient(135deg,rgba(52,108,118,.045) 0 2px,transparent 2px 26px),
+      #faf7f4;
+  }
+  .page-content[data-theme="5"]{
+    background:
+      radial-gradient(circle at 85% 15%,rgba(108,154,126,.18),transparent 36%),
+      radial-gradient(circle at 15% 84%,rgba(212,166,95,.18),transparent 36%),
+      repeating-linear-gradient(60deg,rgba(122,148,112,.045) 0 1px,transparent 1px 24px),
+      #f9f9f3;
+  }
+  .page-content[data-theme="6"]{
+    background:
+      radial-gradient(circle at 20% 22%,rgba(176,112,72,.15),transparent 38%),
+      radial-gradient(circle at 84% 78%,rgba(84,138,116,.16),transparent 38%),
+      repeating-linear-gradient(-30deg,rgba(156,110,76,.045) 0 1px,transparent 1px 20px),
+      #fbf6ef;
+  }
+  .page-content[data-theme="7"]{
+    background:
+      radial-gradient(circle at 15% 16%,rgba(92,158,128,.2),transparent 38%),
+      radial-gradient(circle at 86% 82%,rgba(220,174,102,.2),transparent 38%),
+      radial-gradient(circle at 50% 50%,rgba(92,158,128,.06) 2px,transparent 2px) 0 0 / 28px 28px,
+      #f6faf5;
+  }
+  .page-content[data-theme="8"]{
+    background:
+      radial-gradient(circle at 84% 18%,rgba(74,124,142,.17),transparent 38%),
+      radial-gradient(circle at 16% 84%,rgba(142,168,128,.16),transparent 38%),
+      repeating-linear-gradient(0deg,rgba(74,124,142,.045) 0 1px,transparent 1px 26px),
+      #f6f8fa;
+  }
+  .page-content[data-theme="10"]{
+    background:
+      radial-gradient(circle at 88% 14%,rgba(181,31,50,.1),transparent 32%),
+      radial-gradient(circle at 12% 88%,rgba(104,148,122,.14),transparent 36%),
+      linear-gradient(120deg,rgba(164,132,96,.045) 1px,transparent 1px) 0 0 / 30px 30px,
+      #fbf8f2;
+  }
+  .page-content[data-theme="11"]{
+    background:
+      radial-gradient(circle at 16% 16%,rgba(118,162,118,.18),transparent 38%),
+      radial-gradient(circle at 86% 86%,rgba(212,166,95,.18),transparent 38%),
+      repeating-radial-gradient(circle at 88% 12%,transparent 0 22px,rgba(118,162,118,.055) 22px 23px),
+      #f8faf3;
+  }
   .page-eyebrow{display:flex;align-items:center;gap:10px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin-bottom:13px}
   .page-eyebrow:before{content:"";width:28px;height:2px;background:var(--copper)}
   h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif;color:var(--navy);margin:0}
@@ -71,31 +157,31 @@
   .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b51f32,#f06b78);transition:width .35s ease}
   .progress-label{font-size:10px;white-space:nowrap;color:rgba(243,246,240,.74);font-variant-numeric:tabular-nums}
   .cover{position:absolute;inset:0;z-index:10;transform-origin:left center;transform-style:preserve-3d;transition:transform 1.35s cubic-bezier(.72,.02,.22,1),filter 1.2s ease;backface-visibility:hidden;border-radius:8px 18px 18px 8px;overflow:hidden;color:#f9f1df;background:
-    radial-gradient(circle at 78% 20%,rgba(211,161,95,.18),transparent 26%),
-    linear-gradient(135deg,#183943 0%,#102a34 55%,#204b50 100%);box-shadow:inset 0 0 0 1px rgba(231,202,153,.38),inset 0 0 0 11px rgba(231,202,153,.045),0 18px 55px rgba(0,0,0,.32)}
-  .cover:before{content:"";position:absolute;inset:24px;border:1px solid rgba(218,184,126,.5);border-radius:3px;pointer-events:none}
-  .cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.018) 18px 19px);pointer-events:none}
+    linear-gradient(135deg,rgba(14,20,27,.62) 0%,rgba(14,20,27,.45) 55%,rgba(14,20,27,.68) 100%),
+    url('https://thewisdomdaily.com/wp-content/uploads/2026/10/10.9-bickering-e1791561833440.jpg') center / cover no-repeat;box-shadow:inset 0 0 0 1px rgba(231,202,153,.38),inset 0 0 0 11px rgba(231,202,153,.045),0 18px 55px rgba(0,0,0,.32)}
+  .cover:before{content:"";position:absolute;inset:24px;border:1px solid rgba(218,184,126,.5);border-radius:3px;pointer-events:none;z-index:1}
+  .cover:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.018) 18px 19px);pointer-events:none;z-index:1}
   .cover.opening{transform:rotateY(-164deg);filter:brightness(.84);pointer-events:none}
-  .cover-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(30px,5vw,72px);max-width:1040px;margin:auto}
-  .cover-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:#d7bf94}
-  .cover-emblem{width:62px;height:62px;border:1px solid rgba(225,190,128,.7);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:27px;color:#edcc91;box-shadow:0 0 0 7px rgba(225,190,128,.06)}
+  .cover-inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(30px,5vw,72px);max-width:1040px;margin:auto}
+  .cover-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;text-transform:uppercase;letter-spacing:.2em;font-size:10px;color:#f5dfb8;text-shadow:0 2px 10px rgba(0,0,0,.65)}
+  .cover-emblem{width:62px;height:62px;border:1px solid rgba(238,205,142,.8);background:rgba(16,22,28,.55);border-radius:50%;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:27px;color:#f5d59a;box-shadow:0 0 0 7px rgba(225,190,128,.08)}
   .cover-main{max-width:790px;padding:25px 0}
-  .cover-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#dfb97e;font-weight:700;margin-bottom:20px}
-  .cover-title{font-family:'Playfair Display',Georgia,serif;color:#fff7e8;font-size:clamp(33px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance}
-  .cover-title em{font-style:normal;color:#e0b779}
-  .cover-subtitle{max-width:710px;color:rgba(249,244,231,.78);font-size:clamp(13px,1.5vw,17px);line-height:1.65;margin:0;border-left:2px solid #c48b5e;padding-left:17px}
+  .cover-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f6cf8c;font-weight:700;margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+  .cover-title{font-family:'Playfair Display',Georgia,serif;color:#fff9ee;font-size:clamp(33px,5.4vw,66px);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;text-wrap:balance;text-shadow:0 3px 18px rgba(0,0,0,.72)}
+  .cover-title em{font-style:normal;color:#f3c474}
+  .cover-subtitle{max-width:710px;color:rgba(255,250,240,.92);font-size:clamp(13px,1.5vw,17px);line-height:1.65;margin:0;border-left:2px solid #f0b868;padding-left:17px;text-shadow:0 2px 12px rgba(0,0,0,.72)}
   .cover-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;flex-wrap:wrap}
-  .author{font-size:12px;line-height:1.7;color:#efe6d4}.author strong{display:block;color:#fff7e8;letter-spacing:.08em;text-transform:uppercase;font-size:11px}.author span{color:#d9bd8a;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-  .open-btn{display:inline-flex;align-items:center;gap:13px;border:0;border-radius:12px;padding:15px 21px;background:linear-gradient(135deg,#e5bd7e,#c98b58);color:#1b3036;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 5px 0 #875d3c,0 12px 25px rgba(0,0,0,.2);transition:transform .16s ease,box-shadow .16s ease,filter .2s ease}
-  .open-btn:hover{filter:brightness(1.06);transform:translateY(-2px)}.open-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #875d3c}
-  .open-btn{animation:openNudge 2.4s ease-in-out infinite;filter:brightness(1.12);box-shadow:0 0 0 0 rgba(229,189,126,.45),0 5px 0 #875d3c,0 12px 25px rgba(0,0,0,.2)}.open-btn:hover{animation-play-state:paused;filter:brightness(1.2)}@keyframes openNudge{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(229,189,126,0),0 5px 0 #875d3c,0 12px 25px rgba(0,0,0,.2)}18%{transform:translateY(-4px);box-shadow:0 0 0 8px rgba(229,189,126,.12),0 5px 0 #875d3c,0 15px 28px rgba(0,0,0,.25)}28%{transform:translateY(1px)}38%{transform:translateY(-2px)}48%{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.open-btn{animation:none}}
+  .author{font-size:12px;line-height:1.7;color:#f7efe0;text-shadow:0 2px 10px rgba(0,0,0,.7)}.author strong{display:block;color:#fff9ee;letter-spacing:.08em;text-transform:uppercase;font-size:11px}.author span{color:#f0cf93;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .open-btn{display:inline-flex;align-items:center;gap:13px;border:1px solid #ffe0a3;border-radius:12px;padding:15px 21px;background:linear-gradient(135deg,#f5c876,#d88a3c);color:#14191e;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 5px 0 #7a4617,0 12px 25px rgba(0,0,0,.38);transition:transform .16s ease,box-shadow .16s ease,filter .2s ease}
+  .open-btn:hover{filter:brightness(1.06);transform:translateY(-2px)}.open-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7a4617}
+  .open-btn{animation:openNudge 2.4s ease-in-out infinite;filter:brightness(1.06);box-shadow:0 0 0 0 rgba(245,200,118,.5),0 5px 0 #7a4617,0 12px 25px rgba(0,0,0,.38)}.open-btn:hover{animation-play-state:paused;filter:brightness(1.14)}@keyframes openNudge{0%,100%{transform:translateY(0);box-shadow:0 0 0 0 rgba(245,200,118,0),0 5px 0 #7a4617,0 12px 25px rgba(0,0,0,.38)}18%{transform:translateY(-4px);box-shadow:0 0 0 8px rgba(245,200,118,.18),0 5px 0 #7a4617,0 15px 28px rgba(0,0,0,.44)}28%{transform:translateY(1px)}38%{transform:translateY(-2px)}48%{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.open-btn{animation:none}}
   .open-arrow{font-size:20px;line-height:1}
   .cover-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
   .cover-actions .cover-note{flex-basis:100%;text-align:right}
-  .cover-exit{border:1px solid rgba(255,245,225,.38);background:rgba(0,0,0,.18);color:#f8edda;border-radius:11px;padding:12px 17px;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,transform .16s}
-  .cover-exit:hover{background:rgba(255,255,255,.13)}.cover-exit:active{transform:translateY(3px)}
+  .cover-exit{border:1px solid rgba(246,214,154,.72);background:rgba(16,22,28,.82);color:#fff6e5;border-radius:11px;padding:12px 17px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.32);transition:background .2s,transform .16s,border-color .2s}
+  .cover-exit:hover{background:rgba(32,41,51,.94);border-color:#ffe0a3}.cover-exit:active{transform:translateY(3px)}
   [hidden]{display:none!important}
-  .cover-note{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,229,204,.55);margin-top:16px}
+  .cover-note{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,246,228,.82);margin-top:16px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
   .toc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 16px}
   .toc-item{display:flex;align-items:center;gap:14px;text-align:left;padding:15px 16px;border:1px solid #e5dccd;border-radius:14px;background:rgba(255,255,255,.58);cursor:pointer;color:var(--ink);transition:transform .18s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;min-height:72px}
   .toc-item:hover{transform:translateY(-2px);background:#fffefa;border-color:#c9a47a;box-shadow:0 8px 18px rgba(56,44,28,.08)}
@@ -103,9 +189,15 @@
   .toc-copy{flex:1;min-width:0}.toc-copy strong{display:block;font-size:12px;color:var(--navy);line-height:1.35}.toc-copy small{display:block;font-size:10px;color:#8c8274;margin-top:4px}.toc-arrow{color:var(--copper);font-size:20px}
   .notice{border-left:3px solid var(--copper);padding:13px 16px;background:#f4ecde;border-radius:0 12px 12px 0;color:#6a6258;font-size:12px;line-height:1.6}
   .narrative-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 14px}
-  .narrative-tab{border:1px solid #dcd1bf;background:#f7f0e4;color:var(--navy);border-radius:13px;padding:14px 12px;cursor:pointer;text-align:left;min-height:82px;transition:all .18s ease;box-shadow:0 3px 0 #d4c5ae}
-  .narrative-tab .tab-no{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#a57a52;margin-bottom:7px;font-weight:800}.narrative-tab strong{display:block;font-size:12px;line-height:1.3}
-  .narrative-tab.active{background:var(--navy);color:#fff8e9;border-color:var(--navy);box-shadow:0 3px 0 #0b2028;transform:translateY(-2px)}.narrative-tab.active .tab-no{color:#e0b779}
+  .narrative-tab{border:1px solid #8eb165;background:linear-gradient(180deg,#d8ebb9 0%,#bdd894 100%);color:#1f3014;border-radius:13px;padding:14px 12px;cursor:pointer;text-align:left;min-height:82px;transition:all .18s ease;box-shadow:0 4px 0 #759451,0 0 18px rgba(176,214,122,.48),inset 0 1px 0 rgba(255,255,255,.75)}
+  .narrative-tab:not(.active){animation:olivePush 2.5s ease-in-out infinite}
+  .narrative-tab:nth-child(2):not(.active){animation-delay:.35s}
+  .narrative-tab:nth-child(3):not(.active){animation-delay:.7s}
+  .narrative-tab:hover{filter:brightness(1.04);transform:translateY(-3px);box-shadow:0 6px 0 #759451,0 0 24px rgba(186,226,130,.78),inset 0 1px 0 rgba(255,255,255,.85)}
+  .narrative-tab:active{transform:translateY(3px);box-shadow:0 1px 0 #759451,0 0 12px rgba(176,214,122,.45)}
+  .narrative-tab .tab-no{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#476329;margin-bottom:7px;font-weight:800}.narrative-tab strong{display:block;font-size:12px;line-height:1.3;color:#1b2b11}
+  .narrative-tab.active{background:linear-gradient(180deg,#a7ca78 0%,#8ab159 100%);color:#13200a;border-color:#5f7f3c;box-shadow:0 2px 0 #567336,0 0 26px rgba(174,218,118,.82),inset 0 1px 0 rgba(255,255,255,.65);transform:translateY(1px)}.narrative-tab.active .tab-no{color:#293e15}
+  @keyframes olivePush{0%,100%{transform:translateY(0);box-shadow:0 4px 0 #759451,0 0 14px rgba(176,214,122,.42),inset 0 1px 0 rgba(255,255,255,.75)}24%{transform:translateY(-4px);box-shadow:0 7px 0 #759451,0 0 24px rgba(192,232,136,.82),inset 0 1px 0 rgba(255,255,255,.9)}40%{transform:translateY(1px);box-shadow:0 3px 0 #759451,0 0 16px rgba(176,214,122,.5),inset 0 1px 0 rgba(255,255,255,.75)}56%{transform:translateY(-2px)}72%{transform:translateY(0)}}
   .narrative-panel{background:#fffefa;border:1px solid #e7dece;border-radius:15px;padding:20px 22px;min-height:140px;box-shadow:0 8px 20px rgba(70,51,23,.04)}.narrative-panel h3{font-size:22px;margin-bottom:9px}.narrative-panel p{margin:0;font-size:14px;line-height:1.8;color:#55646a}
   .question-band{display:flex;gap:16px;align-items:flex-start;padding:17px 18px;border-radius:15px;background:var(--navy);color:#f7f1e5;margin:22px 0}.question-icon{font-family:'Playfair Display',serif;color:#e0b779;font-size:30px;line-height:1}.question-band strong{font-family:'Playfair Display',serif;font-size:19px;line-height:1.35;display:block;margin-bottom:7px;color:#fff7e6}.question-band p{margin:0;color:rgba(250,246,234,.76);font-size:12px;line-height:1.65}
   .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:20px}
@@ -123,12 +215,17 @@
   .resistance-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.resistance-col{border:1px solid #e5dac8;border-radius:17px;background:#fffefa;overflow:hidden}.resistance-media{height:190px;background:#173843;overflow:hidden}.resistance-media iframe{width:100%;height:100%;border:0;display:block}.resistance-col h3{padding:15px 18px;background:#eaf1ed;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}.resistance-col.collective h3{background:#f3e9dc;color:#9a6747}.resistance-item{padding:17px 18px;border-top:1px solid #eee6da}.resistance-item strong{display:block;font-family:'Playfair Display',serif;font-size:17px;color:var(--navy);line-height:1.25;margin-bottom:8px}.resistance-item p{font-size:11.5px;line-height:1.72;color:#5c686c;margin:0 0 10px}.resistance-item .mini-link{font-size:10px;font-weight:800;color:var(--teal);text-decoration:none}.resistance-item .mini-link:hover{text-decoration:underline}
   .change-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}.change-card{border-radius:15px;background:#174c60;color:#f2f4ef;overflow:hidden;border:1px solid rgba(21,59,73,.25);display:flex;flex-direction:column;min-width:0;box-shadow:0 8px 18px rgba(25,52,60,.12)}.change-media{height:auto;aspect-ratio:16/9;display:grid;place-items:center;background:linear-gradient(145deg,#236e7d,#123b50);color:#e5c58f;position:relative;overflow:hidden}.change-media iframe{width:100%;height:100%;border:0;position:relative;z-index:1}.change-media:before{content:"";position:absolute;inset:12px;border:1px solid rgba(232,204,151,.42);border-radius:12px}.camera-icon{font-size:44px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.2))}.change-body{padding:15px 14px 16px;display:flex;flex-direction:column;gap:11px;flex:1}.change-body .n{font-size:9px;color:#e6c58c;letter-spacing:.15em;text-transform:uppercase;font-weight:800}.change-body h3{font-family:'DM Sans',sans-serif;color:#fff;font-size:13px;line-height:1.4}.change-body p{font-size:10.5px;line-height:1.65;color:rgba(245,246,238,.82);margin:0;flex:1}.change-body .text-link{color:#f2ce94;font-size:10px}.change-intro{padding:16px 18px;background:#f1eadc;border-radius:14px;color:#626b67;font-size:12px;line-height:1.7;margin-top:18px}
   .pandemic-image{width:100%;height:clamp(190px,29vw,320px);object-fit:cover;border-radius:16px;display:block;margin:20px 0 22px;background:#d7d0c2}.pandemic-copy{display:grid;grid-template-columns:1fr 1fr;gap:15px}.copy-panel{padding:19px 20px;background:#fffefa;border:1px solid #e4dacb;border-radius:15px}.copy-panel .label{font-size:9px;color:var(--copper);font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}.copy-panel p{font-size:12px;line-height:1.8;color:#5a676b;margin:0}
-  .reflection-page{background:linear-gradient(135deg,#153843,#1f4b52);margin:calc(clamp(26px,4vw,58px)*-1) calc(clamp(22px,5vw,74px)*-1) -38px;min-height:100%;padding:clamp(38px,6vw,80px) clamp(25px,6vw,80px);color:#f5f0e5;position:relative;overflow:hidden}.reflection-page:before{content:"“";position:absolute;right:6%;top:-70px;font-family:'Playfair Display',serif;font-size:320px;color:rgba(231,192,129,.08);line-height:1}.reflection-page .page-eyebrow{color:#e2bd83}.reflection-page .page-title{color:#fff6e5;max-width:760px}.reflection-page .reflection-text{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,23px);line-height:1.75;color:#f2ebdd;max-width:900px}.reflection-page .reflection-emphasis{margin-top:28px;padding-top:18px;border-top:1px solid rgba(236,207,158,.35);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#e4bd80}
+  .reflection-page{background:
+    radial-gradient(circle at 18% 20%,rgba(226,189,131,.16),transparent 36%),
+    radial-gradient(circle at 85% 82%,rgba(116,174,142,.18),transparent 38%),
+    repeating-radial-gradient(circle at 15% 85%,transparent 0 34px,rgba(231,192,129,.06) 34px 35px),
+    linear-gradient(135deg,#153843,#1f4b52);margin:calc(clamp(26px,4vw,58px)*-1) calc(clamp(22px,5vw,74px)*-1) -38px;min-height:100%;padding:clamp(38px,6vw,80px) clamp(25px,6vw,80px);color:#f5f0e5;position:relative;overflow:hidden}.reflection-page:before{content:"“";position:absolute;right:6%;top:-70px;font-family:'Playfair Display',serif;font-size:320px;color:rgba(231,192,129,.08);line-height:1}.reflection-page .page-eyebrow{color:#e2bd83}.reflection-page .page-title{color:#fff6e5;max-width:760px}.reflection-page .reflection-text{position:relative;z-index:1;font-family:'Playfair Display',serif;font-size:clamp(17px,1.8vw,23px);line-height:1.75;color:#f2ebdd;max-width:900px}.reflection-page .reflection-emphasis{margin-top:28px;padding-top:18px;border-top:1px solid rgba(236,207,158,.35);font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#e4bd80}
   .references-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.reference{padding:14px 16px;border-left:2px solid #c58a5c;background:#fffefa;border-radius:0 12px 12px 0;color:#5d696b;font-size:11px;line-height:1.65;overflow-wrap:anywhere}.reference em{font-family:'Playfair Display',serif;color:#334b50;font-size:12px}.reference a{color:#287d78;text-decoration:none}.reference a:hover{text-decoration:underline}
   .modal-backdrop{position:fixed;inset:0;background:rgba(8,22,28,.68);z-index:50;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}.modal-backdrop.open{display:flex}.modal{width:min(560px,100%);background:var(--paper);border-radius:18px;padding:26px;box-shadow:0 25px 80px rgba(0,0,0,.3);position:relative}.modal h2{font-size:26px;margin:0 34px 12px 0}.modal p{font-size:13px;line-height:1.7;color:#5d696b;margin:0}.modal-close{position:absolute;right:16px;top:16px;border:0;background:#eee4d4;color:#243e45;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:1080px){.book-stage{width:min(1240px,100%)}.edge-nav{top:auto;bottom:-54px;transform:none;padding:9px 13px;min-width:118px;font-size:11px}.edge-nav:active{transform:translateY(2px)}.edge-nav.prev{left:6px}.edge-nav.next{right:6px}}
   @media(max-width:900px){.book-stage{height:min(78vh,850px);min-height:600px}.video-grid{grid-template-columns:1fr 1fr}.change-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.territory-card{grid-template-columns:.85fr 1.15fr}.page-content{padding:32px 34px 30px}}
-  @media(max-width:620px){.app{padding:12px 9px 14px}.topbar{margin-bottom:11px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:9px}.brand-copy span{font-size:10px;max-width:42vw}.top-actions{gap:5px}.chrome-btn{font-size:10px;padding:8px 9px}.reader-meta{font-size:9px;margin-bottom:7px}.book-stage{height:calc(100dvh - 170px);min-height:520px;max-height:790px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.24))}.book{border-radius:7px 12px 12px 7px}.book:before{left:-6px;width:9px}.book:after{right:-5px;width:6px}.page-current,.page-under{border-radius:7px 12px 12px 7px}.page-content{padding:24px 19px 25px}.page-title{font-size:30px}.page-lead{font-size:13px}.page-eyebrow{font-size:9px}.reader-controls{bottom:max(8px,env(safe-area-inset-bottom));gap:6px;padding:7px 8px}.reader-controls .progress-wrap{display:none}.control-group{gap:5px}.nav-btn{min-width:auto;padding:10px 11px;font-size:10px}.progress-wrap{max-width:none;min-width:70px;gap:6px}.progress-label{font-size:9px}.cover-inner{padding:28px 26px}.cover:before{inset:13px}.cover-topline{font-size:8px;letter-spacing:.15em}.cover-emblem{width:48px;height:48px;font-size:21px}.cover-title{font-size:clamp(31px,9vw,47px)}.cover-subtitle{font-size:12px}.cover-bottom{align-items:flex-start;flex-direction:column}.open-btn{padding:13px 17px;font-size:12px}.toc-grid{grid-template-columns:1fr;gap:8px;margin-top:18px}.toc-item{min-height:62px;padding:11px 12px}.toc-num{width:32px;height:32px}.narrative-tabs{gap:6px}.narrative-tab{padding:10px 8px;min-height:75px}.narrative-tab strong{font-size:10px}.narrative-panel{padding:16px}.narrative-panel h3{font-size:20px}.narrative-panel p{font-size:12px}.question-band{padding:14px;gap:10px}.question-band strong{font-size:16px}.video-grid{grid-template-columns:1fr;gap:11px}.video-card{display:grid;grid-template-columns:42% 58%;grid-template-rows:auto 1fr}.video-card-head{grid-column:1/-1;padding:10px 12px}.video-frame{grid-column:1;grid-row:2;aspect-ratio:9/11}.video-frame.vertical{max-width:none;aspect-ratio:9/11}.video-card-body{grid-column:2;grid-row:2;padding:10px;gap:7px}.video-card-body p{font-size:10px}.video-placeholder{font-size:14px;padding:8px}.carousel-intro{grid-template-columns:1fr auto;padding:15px;gap:10px}.carousel-intro p{font-size:11px}.play-btn{width:49px;height:49px;font-size:19px}.territory-card{grid-template-columns:1fr;min-height:0}.territory-image{min-height:185px;max-height:205px}.territory-copy{padding:18px}.territory-copy h3{font-size:22px}.territory-copy p{font-size:11.5px}.actor-grid{grid-template-columns:1fr;gap:10px}.actor-head h3{font-size:16px}.actor-body p{font-size:11px}.resistance-grid{grid-template-columns:1fr;gap:12px}.resistance-item{padding:14px}.change-grid{grid-template-columns:1fr 1fr;gap:8px}.change-media{height:auto;aspect-ratio:16/9}.resistance-media{height:170px}.camera-icon{font-size:34px}.change-body{padding:11px 10px}.change-body h3{font-size:11px}.change-body p{font-size:9.5px}.change-body .text-link{font-size:9px}.pandemic-image{height:190px}.pandemic-copy{grid-template-columns:1fr;gap:10px}.copy-panel{padding:15px}.copy-panel p{font-size:11px}.references-list{grid-template-columns:1fr;gap:8px}.reference{padding:11px 12px}.reflection-page{margin:-24px -19px -25px;padding:38px 24px}.reflection-page .reflection-text{font-size:16px}.page-foot{margin-top:20px}}
+  @media(max-width:620px){.app{padding:12px 9px 14px}.topbar{margin-bottom:11px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:9px}.brand-copy span{font-size:10px;max-width:42vw}.top-actions{gap:5px}.chrome-btn{font-size:10px;padding:8px 9px}.reader-meta{font-size:9px;margin-bottom:7px}.book-stage{height:calc(100dvh - 170px);min-height:520px;max-height:790px;filter:drop-shadow(0 18px 20px rgba(0,0,0,.24))}.edge-nav{bottom:-48px;min-width:104px;padding:8px 10px;font-size:10px}.edge-nav.prev{left:2px}.edge-nav.next{right:2px}.book{border-radius:7px 12px 12px 7px}.book:before{left:-6px;width:9px}.book:after{right:-5px;width:6px}.page-current,.page-under{border-radius:7px 12px 12px 7px}.page-content{padding:24px 19px 25px}.page-title{font-size:30px}.page-lead{font-size:13px}.page-eyebrow{font-size:9px}.reader-controls{bottom:max(8px,env(safe-area-inset-bottom));gap:6px;padding:7px 8px}.reader-controls .progress-wrap{display:none}.control-group{gap:5px}.nav-btn{min-width:auto;padding:10px 11px;font-size:10px}.progress-wrap{max-width:none;min-width:70px;gap:6px}.progress-label{font-size:9px}.cover-inner{padding:28px 26px}.cover:before{inset:13px}.cover-topline{font-size:8px;letter-spacing:.15em}.cover-emblem{width:48px;height:48px;font-size:21px}.cover-title{font-size:clamp(31px,9vw,47px)}.cover-subtitle{font-size:12px}.cover-bottom{align-items:flex-start;flex-direction:column}.open-btn{padding:13px 17px;font-size:12px}.toc-grid{grid-template-columns:1fr;gap:8px;margin-top:18px}.toc-item{min-height:62px;padding:11px 12px}.toc-num{width:32px;height:32px}.narrative-tabs{gap:6px}.narrative-tab{padding:10px 8px;min-height:75px}.narrative-tab strong{font-size:10px}.narrative-panel{padding:16px}.narrative-panel h3{font-size:20px}.narrative-panel p{font-size:12px}.question-band{padding:14px;gap:10px}.question-band strong{font-size:16px}.video-grid{grid-template-columns:1fr;gap:11px}.video-card{display:grid;grid-template-columns:42% 58%;grid-template-rows:auto 1fr}.video-card-head{grid-column:1/-1;padding:10px 12px}.video-frame{grid-column:1;grid-row:2;aspect-ratio:9/11}.video-frame.vertical{max-width:none;aspect-ratio:9/11}.video-card-body{grid-column:2;grid-row:2;padding:10px;gap:7px}.video-card-body p{font-size:10px}.video-placeholder{font-size:14px;padding:8px}.carousel-intro{grid-template-columns:1fr auto;padding:15px;gap:10px}.carousel-intro p{font-size:11px}.play-btn{width:49px;height:49px;font-size:19px}.territory-card{grid-template-columns:1fr;min-height:0}.territory-image{min-height:185px;max-height:205px}.territory-copy{padding:18px}.territory-copy h3{font-size:22px}.territory-copy p{font-size:11.5px}.actor-grid{grid-template-columns:1fr;gap:10px}.actor-head h3{font-size:16px}.actor-body p{font-size:11px}.resistance-grid{grid-template-columns:1fr;gap:12px}.resistance-item{padding:14px}.change-grid{grid-template-columns:1fr 1fr;gap:8px}.change-media{height:auto;aspect-ratio:16/9}.resistance-media{height:170px}.camera-icon{font-size:34px}.change-body{padding:11px 10px}.change-body h3{font-size:11px}.change-body p{font-size:9.5px}.change-body .text-link{font-size:9px}.pandemic-image{height:190px}.pandemic-copy{grid-template-columns:1fr;gap:10px}.copy-panel{padding:15px}.copy-panel p{font-size:11px}.references-list{grid-template-columns:1fr;gap:8px}.reference{padding:11px 12px}.reflection-page{margin:-24px -19px -25px;padding:38px 24px}.reflection-page .reflection-text{font-size:16px}.page-foot{margin-top:20px}}
   @media(max-width:380px){.brand-copy span{max-width:35vw}.top-actions .chrome-btn{padding:7px}.nav-btn{padding:9px 8px}.progress-label{display:none}.change-grid{grid-template-columns:1fr}.video-card{grid-template-columns:1fr}.video-frame{grid-column:1;grid-row:auto;aspect-ratio:16/9}.video-frame.vertical{max-width:175px;aspect-ratio:9/12}.video-card-body{grid-column:1;grid-row:auto}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -144,32 +241,33 @@
       <button class="chrome-btn" data-action="exit" type="button" id="topExit" hidden>Salir</button>
     </div>
   </header>
-  <div class="reader-meta"><span id="readerSection">Lectura interactiva</span><span id="readerMode">Edición digital</span></div>
+  <div class="reader-meta"><span id="readerSection">Lectura interactiva</span><span id="readerMode">EDICIÓN DIGITAL</span></div>
   <main class="book-stage" aria-label="Libro digital interactivo">
+    <button class="edge-nav prev" id="edgePrev" data-action="prev" type="button" aria-label="Página anterior" hidden>← Pág. anterior</button>
     <div class="book" id="book">
       <div class="page-under" id="pageUnder"></div>
       <div class="page-current" id="pageCurrent" aria-live="polite"></div>
       <div class="page-turn" id="pageTurn" aria-hidden="true"><div class="turn-front" id="turnFront"></div><div class="turn-back"></div></div>
       <section class="cover" id="cover" aria-label="Portada de la cartilla">
         <div class="cover-inner">
-          <div class="cover-topline"><span>Universidad Simón Bolívar</span><div class="cover-emblem">C</div><span>Territorio · diálogo · acuerdos</span></div>
+          <div class="cover-topline"><span>FILOSOFÍA Y HUMANIDADES</span><div class="cover-emblem">C</div><span>Territorio · diálogo · acuerdos</span></div>
           <div class="cover-main">
             <div class="cover-kicker">Cartilla de análisis social · Cúcuta</div>
             <h1 class="cover-title">Gestión pacífica <em>de conflictos</em></h1>
             <p class="cover-subtitle">Tensiones sociales derivadas de la ocupación del espacio público por vendedores informales en el centro de Cúcuta y los desafíos para construir acuerdos que permitan mejorar la convivencia, la movilidad peatonal y el aprovechamiento colectivo del espacio público.</p>
           </div>
           <div class="cover-bottom">
-            <div class="author"><strong>Miguel Ángel Tamayo Molina</strong><span>Presentado a · Universidad Simón Bolívar</span></div>
+            <div class="author"><strong>Miguel Ángel Tamayo Molina</strong><span>Universidad Simón Bolivar · Campus Cúcuta</span></div>
             <div class="cover-actions"><button class="open-btn" id="openBook" type="button">Abrir cartilla <span class="open-arrow">↗</span></button><button class="cover-exit" id="coverExit" type="button" data-action="exit">Salir</button><div class="cover-note">Una lectura para comprender el territorio y sus voces</div></div>
           </div>
         </div>
       </section>
     </div>
+    <button class="edge-nav next" id="edgeNext" data-action="next" type="button" aria-label="Página siguiente" hidden>Pág. siguiente →</button>
   </main>
   <nav class="reader-controls" id="readerControls" aria-label="Controles de navegación" hidden>
-    <div class="control-group"><button class="nav-btn" data-action="prev" type="button" aria-label="Página anterior" hidden>← Anterior</button></div>
     <div class="progress-wrap"><span class="progress-label" id="pageLabel">01 / 12</span><div class="progress"><span id="progressFill"></span></div></div>
-    <div class="control-group"><button class="nav-btn primary" data-action="next" type="button">Siguiente →</button><button class="nav-btn" data-action="home" id="bottomHome" type="button" hidden>Portada</button><button class="nav-btn" data-action="toc-final" type="button" hidden>Índice</button><button class="nav-btn" data-action="exit" type="button" hidden>Salir</button></div>
+    <div class="control-group"><button class="nav-btn" data-action="home" id="bottomHome" type="button" hidden>Portada</button><button class="nav-btn" data-action="toc-final" type="button" hidden>Índice</button><button class="nav-btn" data-action="exit" type="button" hidden>Salir</button></div>
   </nav>
 </div>
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -181,7 +279,7 @@ const FB_REEL = 'https://www.facebook.com/plugins/video.php?height=476&href=http
 const FB_WATCH_1 = 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1171470765225888&show_text=false&width=500';
 const FB_WATCH_2 = 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1176115544528756&show_text=false&width=500';
 const pageFooter = (n) => `<div class="page-foot"><span>Gestión pacífica de conflictos · Cúcuta</span><span class="folio">${String(n).padStart(2,'0')}</span></div>`;
-const shell = (eyebrow,title,lead,body,n) => `<div class="page-content"><div class="page-eyebrow">${eyebrow}</div><h2 class="page-title">${title}</h2>${lead?`<p class="page-lead">${lead}</p>`:''}<div class="section-rule"></div>${body}${pageFooter(n)}</div>`;
+const shell = (eyebrow,title,lead,body,n) => `<div class="page-content" data-theme="${n-1}"><div class="page-eyebrow">${eyebrow}</div><h2 class="page-title">${title}</h2>${lead?`<p class="page-lead">${lead}</p>`:''}<div class="section-rule"></div>${body}${pageFooter(n)}</div>`;
 const videoCard = (num,label,src,href,description,vertical=false) => `<article class="video-card"><div class="video-card-head"><strong>Video ${num} · ${label}</strong><span class="video-tag">Testimonio</span></div><div class="video-frame ${vertical?'vertical':''}"><iframe loading="lazy" src="${src}" title="Video ${num}: ${label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="video-card-body"><p>${description}</p><a class="text-link" href="${href}" target="_blank" rel="noopener">Abrir video original ↗</a></div></article>`;
 const actors = [
   {name:'Alcaldía y fuerza pública',analysis:'Son los responsables de regular el uso del suelo, garantizar la movilidad y velar por la convivencia ciudadana en el sector céntrico. Su dinámica cotidiana oscila entre la aplicación de normas mediante operativos de control y la apertura de mesas de concertación. Cuentan con autoridad legal y capacidad sancionatoria, pero enfrentan el reto de sostener soluciones de fondo que equilibren el orden urbano con la realidad socioeconómica de la zona.',internal:'Tensiones y desacoples entre las dependencias enfocadas en control, seguridad y tránsito frente a las áreas orientadas al diálogo social o el desarrollo económico, lo que a veces fragmenta la respuesta institucional.',external:'Ejercen un poder legal y coercitivo sobre los vendedores informales (mediante regulación y decomisos), pero reciben presión política y económica de los comerciantes formales que exigen autoridad inmediata, quedando en medio de dos demandas opuestas.'},
@@ -222,7 +320,6 @@ let carouselStarted = false;
 let carouselTimer = null;
 const pages = [];
 
-// Página 1: tabla de contenido
 pages.push({section:'Contenido',label:'Índice de lectura',html:shell('Guía de lectura','Una ruta para comprender el conflicto','Explora las ocho secciones de la cartilla. Selecciona cualquier apartado para ir directamente a su contenido o avanza página por página con los controles del libro.',`
   <div class="toc-grid">
    <button class="toc-item" data-go="1"><span class="toc-num">01</span><span class="toc-copy"><strong>Comprendiendo las narrativas de la problemática en Cúcuta</strong><small>Relatos, percepciones y voces del territorio</small></span><span class="toc-arrow">›</span></button>
@@ -234,32 +331,29 @@ pages.push({section:'Contenido',label:'Índice de lectura',html:shell('Guía de 
    <button class="toc-item" data-go="9"><span class="toc-num">07</span><span class="toc-copy"><strong>Reflexión final</strong><small>Hacia acuerdos sostenibles de convivencia</small></span><span class="toc-arrow">›</span></button>
    <button class="toc-item" data-go="10"><span class="toc-num">08</span><span class="toc-copy"><strong>Referencias</strong><small>Fuentes documentales y periodísticas</small></span><span class="toc-arrow">›</span></button>
   </div>
-  <div class="notice"><strong>Cómo usar la cartilla.</strong> Usa los botones «Anterior» y «Siguiente» para pasar las hojas. El índice siempre está disponible en la barra superior. En las secciones interactivas, selecciona las tarjetas, controles o enlaces para ampliar el contenido y consultar los recursos audiovisuales.</div>
+  <div class="notice"><strong>Cómo usar la cartilla.</strong> Usa los botones «Pág. anterior» y «Pág. siguiente» para pasar las hojas. El índice siempre está disponible en la barra superior. En las secciones interactivas, selecciona las tarjetas, controles o enlaces para ampliar el contenido y consultar los recursos audiovisuales.</div>
 `,1)});
 
-// Página 2: sección 1, conceptos y pregunta orientadora
 pages.push({section:'Sección 1 · Narrativas',label:'Comprendiendo las narrativas',html:shell('Sección 1 · Comprendiendo las narrativas de la problemática en Cúcuta','Las narrativas: distintas formas de contar una misma realidad','Las narrativas permiten reconocer cómo los actores interpretan lo que sucede en el espacio público. Selecciona cada concepto para conocer su significado.',`
   <div class="narrative-tabs" role="tablist" aria-label="Conceptos sobre narrativas">
-    <button class="narrative-tab active" data-narrative="0" role="tab" aria-selected="true"><span class="tab-no">Concepto 01</span><strong>¿Qué son las narrativas?</strong></button>
-    <button class="narrative-tab" data-narrative="1" role="tab" aria-selected="false"><span class="tab-no">Concepto 02</span><strong>¿Cómo se construyen?</strong></button>
-    <button class="narrative-tab" data-narrative="2" role="tab" aria-selected="false"><span class="tab-no">Concepto 03</span><strong>¿Cómo influyen?</strong></button>
+    <button class="narrative-tab active" data-narrative="0" role="tab" aria-selected="true"><span class="tab-no">Pulsa y descubre</span><strong>¿Qué son las narrativas?</strong></button>
+    <button class="narrative-tab" data-narrative="1" role="tab" aria-selected="false"><span class="tab-no">Pulsa y descubre</span><strong>¿Cómo se construyen?</strong></button>
+    <button class="narrative-tab" data-narrative="2" role="tab" aria-selected="false"><span class="tab-no">Pulsa y descubre</span><strong>¿Cómo influyen?</strong></button>
   </div>
   <div class="narrative-panel" id="narrativePanel" role="tabpanel"><h3>¿Qué son las narrativas?</h3><p>Son las formas en que las personas cuentan e interpretan los acontecimientos de la sociedad actual. A través de relatos, opiniones e imágenes, se expresan diferentes maneras de comprender el mundo.</p></div>
   <div class="question-band"><span class="question-icon">?</span><div><strong>¿Cómo se interpreta la realidad del espacio público en Cúcuta desde las diferentes narrativas de sus protagonistas?</strong><p>Una misma problemática puede generar distintas experiencias y perspectivas. En el centro de Cúcuta, vendedores, ciudadanía y autoridades interpretan la ocupación del espacio público desde sus propias realidades. Conozcamos sus voces y comprendamos sus diferentes miradas.</p></div></div>
   <div class="notice">La intención no es reducir el conflicto a una sola versión, sino comprender las experiencias, argumentos y condiciones que dan forma a cada perspectiva.</div>
 `,2)});
 
-// Página 3: sección 1, voces y videos
 pages.push({section:'Sección 1 · Voces',label:'Las voces de los protagonistas',html:shell('Sección 1 · Voces del territorio','Tres perspectivas sobre el espacio público','A través de estos testimonios y reportajes se presentan experiencias de quienes trabajan, comercian y gestionan el espacio público en el centro de Cúcuta.',`
   <div class="video-grid">
    ${videoCard(1,'Vendedor informal',YT('DV9rcNRRacU'),'https://youtu.be/DV9rcNRRacU?si=C-sxIkZ11RgiPavC','A través de los testimonios de tres vendedores informales de Cúcuta, conoceremos distintas experiencias sobre el trabajo en el espacio público, sus ingresos, los gastos que deben asumir y las condiciones en las que desarrollan su actividad. Sus relatos nos permiten comprender que, detrás de cada puesto de venta, existen personas y familias cuyo sustento económico depende de esta labor.',true)}
    ${videoCard(2,'Comerciantes',FB_REEL,'https://www.facebook.com/reel/1143115234798094/','Conozcamos cómo los comerciantes formales de Cúcuta viven las tensiones por la ocupación del espacio público, afectando su visibilidad y competitividad, sumadas a diferencias en obligaciones comerciales y a problemas como inseguridad y extorsiones.',true)}
    ${videoCard(3,'Sector público',YT('nA9_BJoGvvk'),'https://youtube.com/shorts/nA9_BJoGvvk?si=fc_54GpYUpSm0zlF','Desde la perspectiva institucional, la ocupación del espacio público en Cúcuta representa un desafío para conciliar los derechos de los vendedores y la ciudadanía. En este reportaje conocemos cómo el municipio responde con la Política Pública de Vendedores Informales, proyectada a diez años, y desde su rol de mediador en este conflicto de interés público.',true)}
   </div>
-  <p class="media-note">Los reproductores requieren conexión a internet y pueden depender de las condiciones de privacidad o disponibilidad de cada plataforma. También puedes abrir cada publicación desde el enlace «Abrir video original».</p>
+  <p class="media-note">Reproduce el contenido y escucha las voces de los actores que hacen parte de la problemática, a traves de este ejericio podemos comprender las distintas perspectivas que nos permitan pensar en mejores soluciones.</p>
 `,3)});
 
-// Página 4: sección 2, carrusel interactivo
 pages.push({section:'Sección 2 · Territorio',label:'Condiciones del territorio',html:shell('Sección 2 · Análisis de las condiciones del territorio','El ecosistema que rodea el conflicto','La ocupación del espacio público en el centro de Cúcuta surge de la interacción de factores económicos, comerciales, institucionales y sociales. Estas condiciones operan en conjunto como un sistema que detona y agudiza las tensiones cotidianas.',`
   <div class="carousel-intro"><p>Activa el recorrido para explorar las cuatro condiciones del territorio. Cada tarjeta reúne una imagen y el análisis correspondiente.</p><button class="play-btn push" id="carouselPlay" type="button" aria-label="Iniciar recorrido de tarjetas" title="Iniciar recorrido">▶</button></div>
   <section class="territory-carousel" id="territoryCarousel" aria-live="polite">
@@ -270,19 +364,16 @@ pages.push({section:'Sección 2 · Territorio',label:'Condiciones del territorio
   <p class="media-note">Las imágenes se cargan desde las direcciones incluidas en el documento base. Si una fuente externa deja de estar disponible, el contenido escrito de la tarjeta seguirá visible.</p>
 `,4)});
 
-// Página 5: sección 3, actores 1 y 2
 pages.push({section:'Sección 3 · Actores',label:'Actores y relaciones de poder',html:shell('Sección 3 · Análisis de los actores y relaciones de poder','Quiénes intervienen y desde qué posiciones','El conflicto involucra actores con responsabilidades, recursos e intereses diferentes. Su interacción define tanto las tensiones como las posibilidades de concertación.',`
   <div class="actor-grid">${actorCard(actors[0],0)}${actorCard(actors[1],1)}</div>
   <div class="notice" style="margin-top:16px">Las relaciones de poder no son estáticas: se expresan en la capacidad normativa, la permanencia en el territorio, la organización colectiva y la posibilidad de incidir en las decisiones públicas.</div>
 `,5)});
 
-// Página 6: sección 3, actores 3 y 4
 pages.push({section:'Sección 3 · Actores',label:'Actores y relaciones de poder',html:shell('Sección 3 · Análisis de los actores y relaciones de poder','Comercio, movilidad y ciudadanía','La experiencia cotidiana del centro también está determinada por quienes sostienen la actividad comercial formal y por quienes necesitan circular de manera segura.',`
   <div class="actor-grid">${actorCard(actors[2],2)}${actorCard(actors[3],3)}</div>
   <div class="notice" style="margin-top:16px">La lectura conjunta de los cuatro actores permite observar una tensión central: el espacio público cumple funciones económicas, de movilidad, convivencia y encuentro, que deben poder coexistir.</div>
 `,6)});
 
-// Página 7: sección 4, resistencia
 pages.push({section:'Sección 4 · Resistencia',label:'Narrativas de resistencia',html:shell('Sección 4 · Narrativas de resistencia','Respuestas individuales y colectivas ante la exclusión','Las respuestas de resistencia muestran cómo los distintos actores reaccionan frente a situaciones que perciben como injustas, amenazantes o excluyentes.',`
   <div class="resistance-grid">
    <section class="resistance-col"><h3>Individuales</h3><div class="resistance-media"><iframe loading="lazy" src="${YT('t_gWlF4hFsg')}" title="Video de narrativas individuales de resistencia" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
@@ -298,7 +389,6 @@ pages.push({section:'Sección 4 · Resistencia',label:'Narrativas de resistencia
   </div>
 `,7)});
 
-// Página 8: sección 5, cambio social
 const changeCards = [
  {title:'Política Pública de Vendedores Informales (Acuerdo 016 de 2025)',text:'Impulsada por el Concejo Municipal y la Alcaldía de San José de Cúcuta con proyección a diez años, integra caracterización, reubicación en zonas habilitadas, inclusión laboral y mesas de diálogo para equilibrar el derecho al trabajo con la movilidad peatonal y la convivencia en el centro.',src:YT('9Ck2MNwzukE'),href:'https://youtube.com/shorts/9Ck2MNwzukE?si=tPMfwNInBgV31wz2',type:'Video 1'},
  {title:'Cooperativas, formalización y capital semilla',text:'Iniciativa impulsada por la Alcaldía de San José de Cúcuta con apoyo de la Vicepresidencia de la República y el Laboratorio Social de Inclusión Productiva (USAID), que formalizó cinco cooperativas con 97 vendedores informales, mujeres cabeza de hogar y líderes comunitarios mediante caracterización, cooperativismo, bancarización y gestión de recursos de capital semilla para sostener planes de trabajo y negocio.',src:FB_WATCH_1,href:'https://www.facebook.com/watch/?v=1171470765225888',type:'Video 2'},
@@ -306,11 +396,10 @@ const changeCards = [
  {title:'Iniciativas gremiales y cooperativas hacia la organización',text:'Sinvanor, Coomerlibre y gremios formales como Fenalco impulsan el ordenamiento, la seguridad y la reactivación del centro, articulándose con la participación autorizada de vendedores ambulantes en ferias de Cúcuta para ampliar ventas de forma regulada y corresponsable.',src:FB_WATCH_2,href:'https://www.facebook.com/watch/?v=1176115544528756',type:'Video 4'}
 ];
 pages.push({section:'Sección 5 · Cambio social',label:'Narrativas de cambio social',html:shell('Sección 5 · Narrativas de cambio social','Iniciativas que buscan transformar el territorio','Las narrativas de cambio social reúnen las iniciativas, políticas, organizaciones y acciones concretas que buscan transformar las tensiones por el espacio público en el centro de Cúcuta hacia formas más justas y ordenadas de convivencia. A través de acuerdos, alternativas económicas, participación gremial y visibilidad comunitaria, estas propuestas aportan caminos para equilibrar el trabajo, la movilidad y el uso colectivo del territorio.',`
-  <div class="change-intro">Explora cuatro iniciativas. El recuadro superior de cada tarjeta contiene el recurso audiovisual asociado en el documento base.</div>
+  <div class="change-intro">Explora cuatro iniciativas. Estas son algunas de las iniciativas y acciones que buscan transformar la problemática entorno a las tensiones derivadas por la ocupación del espacio público en el centro de Cúcuta.</div>
   <div class="change-grid">${changeCards.map((c,i)=>`<article class="change-card"><div class="change-media"><iframe loading="lazy" src="${c.src}" title="${c.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="change-body"><span class="n">Iniciativa 0${i+1} · ${c.type}</span><h3>${c.title}</h3><p>${c.text}</p><a class="text-link" href="${c.href}" target="_blank" rel="noopener">Abrir recurso audiovisual ↗</a></div></article>`).join('')}</div>
 `,8)});
 
-// Página 9: sección 6, pospandemia
 pages.push({section:'Sección 6 · Pospandemia',label:'Transformaciones pospandemia',html:shell('Sección 6 · Análisis de las transformaciones pospandemia','De las restricciones a la reconfiguración del conflicto','La pandemia modificó temporalmente las dinámicas de ocupación y las respuestas institucionales, pero no eliminó las causas estructurales de la disputa por el espacio público.',`
   <img class="pandemic-image" src="https://imagenes2.eltiempo.com/files/og_thumbnail/uploads/2020/12/16/5fda8a5040caf.jpeg" alt="Imagen de contexto sobre el centro de Cúcuta durante la pandemia" loading="lazy" />
   <div class="pandemic-copy">
@@ -319,12 +408,10 @@ pages.push({section:'Sección 6 · Pospandemia',label:'Transformaciones pospande
   </div>
 `,9)});
 
-// Página 10: reflexión final
-pages.push({section:'Sección 7 · Reflexión final',label:'Reflexión final',html:`<div class="page-content"><div class="reflection-page"><div class="page-eyebrow">Sección 7 · Reflexión final</div><h2 class="page-title">Comprender para construir acuerdos</h2><p class="reflection-text">Comprender las distintas narrativas en torno a la ocupación del espacio público en el centro de Cúcuta —desde la defensa del sustento diario de los vendedores informales y la organización gremial o cooperativa, hasta las preocupaciones de los comerciantes formales, los peatones y el rol regulador de la Alcaldía y la fuerza pública— permite ver que el conflicto responde a causas estructurales y no solo a disputas aisladas. Frente a ello, el Acuerdo 016 de 2025, mediante el cual se adopta la Política Pública para los Vendedores Informales con proyección a diez años, constituye un instrumento clave al integrar inclusión laboral y social, caracterización, registro, reubicación en zonas habilitadas, manuales de uso y ordenamiento del espacio público, fruto de un proceso participativo de construcción en el que confluyeron autoridades, organizaciones de vendedores y actores del territorio. Aunque estas medidas orientan el ordenamiento y la convivencia, su alcance resulta limitado frente a la magnitud de la informalidad laboral y el desempleo en la ciudad, por lo que requieren seguimiento constante, corresponsabilidad y alternativas económicas complementarias para transformar verdaderamente la problemática.</p><div class="reflection-emphasis">El espacio público es un bien colectivo: su gestión exige diálogo, corresponsabilidad y continuidad institucional.</div>${pageFooter(10)}</div></div>`});
+pages.push({section:'Sección 7 · Reflexión final',label:'Reflexión final',html:`<div class="page-content" data-theme="9"><div class="reflection-page"><div class="page-eyebrow">Sección 7 · Reflexión final</div><h2 class="page-title">Comprender para construir acuerdos</h2><p class="reflection-text">Comprender las distintas narrativas en torno a la ocupación del espacio público en el centro de Cúcuta —desde la defensa del sustento diario de los vendedores informales y la organización gremial o cooperativa, hasta las preocupaciones de los comerciantes formales, los peatones y el rol regulador de la Alcaldía y la fuerza pública— permite ver que el conflicto responde a causas estructurales y no solo a disputas aisladas. Frente a ello, el Acuerdo 016 de 2025, mediante el cual se adopta la Política Pública para los Vendedores Informales con proyección a diez años, constituye un instrumento clave al integrar inclusión laboral y social, caracterización, registro, reubicación en zonas habilitadas, manuales de uso y ordenamiento del espacio público, fruto de un proceso participativo de construcción en el que confluyeron autoridades, organizaciones de vendedores y actores del territorio. Aunque estas medidas orientan el ordenamiento y la convivencia, su alcance resulta limitado frente a la magnitud de la informalidad laboral y el desempleo en la ciudad, por lo que requieren seguimiento constante, corresponsabilidad y alternativas económicas complementarias para transformar verdaderamente la problemática.</p><div class="reflection-emphasis">El espacio público es un bien colectivo: su gestión exige diálogo, corresponsabilidad y continuidad institucional.</div>${pageFooter(10)}</div></div>`});
 
-// Páginas 11 y 12: referencias
-pages.push({section:'Sección 8 · Referencias',label:'Referencias bibliográficas',html:shell('Sección 8 · Referencias','Fuentes documentales y periodísticas','Referencias consignadas en el documento base, organizadas en un formato de lectura uniforme.',`<div class="references-list">${referencesA.map(r=>`<div class="reference">${r}</div>`).join('')}</div>`,11)});
-pages.push({section:'Sección 8 · Referencias',label:'Referencias bibliográficas',html:shell('Sección 8 · Referencias','Fuentes documentales y periodísticas','Continuación de las fuentes citadas a lo largo de la cartilla.',`<div class="references-list">${referencesB.map(r=>`<div class="reference">${r}</div>`).join('')}</div><div class="notice" style="margin-top:18px">Las referencias se transcriben a partir del PDF suministrado. Se conservan las entidades, fechas y títulos allí consignados; los enlaces dirigen a los sitios disponibles indicados en la fuente.</div>`,12)});
+pages.push({section:'Sección 8 · Referencias',label:'Referencias bibliográficas',html:shell('Sección 8 · Referencias','Fuentes documentales y periodísticas','Esta sección reúne las fuentes bibliográficas, guías y documentos que respaldan el contenido de esta cartilla. Te invitamos a consultarlos si deseas profundizar en los temas abordados o ampliar tus conocimientos.',`<div class="references-list">${referencesA.map(r=>`<div class="reference">${r}</div>`).join('')}</div>`,11)});
+pages.push({section:'Sección 8 · Referencias',label:'Referencias bibliográficas',html:shell('Sección 8 · Referencias','Fuentes documentales y periodísticas','Esta sección reúne las fuentes bibliográficas, guías y documentos que respaldan el contenido de esta cartilla. Te invitamos a consultarlos si deseas profundizar en los temas abordados o ampliar tus conocimientos.',`<div class="references-list">${referencesB.map(r=>`<div class="reference">${r}</div>`).join('')}</div><div class="notice" style="margin-top:18px">Construir la paz comienza con la forma en que elegimos resolver nuestras diferencias. Esperamos que estas lecturas y herramientas sigan acompañando tu camino hacia el diálogo y el entendimiento mutuo. ¡Gracias por ser parte del cambio!.</div>`,12)});
 
 const pageCurrent = document.getElementById('pageCurrent');
 const pageUnder = document.getElementById('pageUnder');
@@ -345,11 +432,11 @@ function updateChrome(){
   progressFill.style.width = `${((currentIndex+1)/pages.length)*100}%`;
   const atIndex = currentIndex === 0;
   const atEnd = currentIndex === pages.length-1;
-  const prevButton = document.querySelector('[data-action="prev"]');
-  const nextButton = document.querySelector('[data-action="next"]');
-  prevButton.hidden = atIndex;
+  const prevButton = document.getElementById('edgePrev');
+  const nextButton = document.getElementById('edgeNext');
+  prevButton.hidden = !isOpen || atIndex;
   prevButton.disabled = atIndex;
-  nextButton.hidden = atEnd;
+  nextButton.hidden = !isOpen || atEnd;
   document.getElementById('topHome').hidden = false;
   document.getElementById('bottomHome').hidden = !atEnd;
   document.querySelector('[data-action="toc-final"]').hidden = !atEnd;
@@ -386,6 +473,8 @@ function returnToCover(){
   cover.classList.remove('opening');
   readerControls.hidden = true;
   topActions.hidden = true;
+  document.getElementById('edgePrev').hidden = true;
+  document.getElementById('edgeNext').hidden = true;
   pageCurrent.innerHTML = pages[0].html;
   pageCurrent.scrollTop = 0;
   pageUnder.innerHTML = '';
@@ -397,6 +486,8 @@ function exitBook(){
   isOpen = false;
   readerControls.hidden = true;
   topActions.hidden = true;
+  document.getElementById('edgePrev').hidden = true;
+  document.getElementById('edgeNext').hidden = true;
   showModal('Has salido de la cartilla','La lectura se ha cerrado. Puedes cerrar esta pestaña o volver a abrir la cartilla desde la portada.');
   try { window.close(); } catch(e) { /* Los navegadores bloquean el cierre de pestañas no abiertas por script. */ }
 }
@@ -409,7 +500,6 @@ function turnTo(target,direction){
   turnFront.innerHTML = pages[currentIndex].html;
   pageTurn.className = `page-turn active ${direction}`;
   pageCurrent.style.visibility = 'hidden';
-  // Start the CSS page-turn animation on the next paint.
   requestAnimationFrame(()=>{
     pageTurn.style.animationPlayState = 'running';
   });
@@ -430,7 +520,6 @@ function turnTo(target,direction){
     initTerritoryIfPresent();
   };
   pageTurn.addEventListener('animationend',finish,{once:true});
-  // Restart animation reliably after removing the previous animation declaration.
   pageTurn.style.animation = 'none';
   void pageTurn.offsetWidth;
   pageTurn.style.animation = '';
